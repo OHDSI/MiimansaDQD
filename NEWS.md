@@ -2,6 +2,7 @@ Miimansa DQD (unreleased)
 =========================
 First release of the Miimansa fork, based on DataQualityDashboard 2.8.6. It adds row-level traceability for failed checks.
 
+- Development has moved to `OHDSI/MiimansaDQD`. Installation instructions and package support links now use the official OHDSI repository; the previous Miimansa and personal repositories are no longer maintained.
 - `executeDqChecks(verboseOutput = TRUE)` runs row-level versions of the checks (`inst/sql/sql_server_verbose/`) and captures the records that cause each check to fail. `cdmTable` and `cdmField` checks have no row-level equivalent and are skipped in this mode.
 - Row-level violations are written to a separate `<name>_rowLevelViolations.json` next to `results.json`. `results.json` keeps the standard schema and never contains row-level data. The new exported helper `rowLevelViolationsFileName()` derives the paired filename.
 - New `writeDqdJsonToCustomTables()` persists failed checks and their violating rows to `dim_dqd_tests` and `fact_dqd_violations`.

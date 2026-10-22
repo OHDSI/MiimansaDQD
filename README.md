@@ -3,6 +3,8 @@ Miimansa DQD
 
 Miimansa DQD is [Miimansa](https://miimansa.com)'s fork of [OHDSI DataQualityDashboard](https://github.com/OHDSI/DataQualityDashboard), a part of [HADES](https://ohdsi.github.io/Hades/). It adds **row-level traceability** to the data quality checks: as well as reporting how many records fail a check, it can capture which records failed and persist them to database tables, so failures can be investigated and fixed at the source.
 
+The maintained repository is [OHDSI/MiimansaDQD](https://github.com/OHDSI/MiimansaDQD). The previous Miimansa and personal repositories are no longer maintained.
+
 What this fork adds:
 
 * **Row-level violation capture.** With `verboseOutput = TRUE`, `executeDqChecks()` records the rows that cause each check to fail and writes them to a separate `<name>_rowLevelViolations.json`. `results.json` keeps the standard schema, so the dashboard and the existing export functions work unchanged.
@@ -39,8 +41,8 @@ Setup
 Run setup first on a new machine, new R library, or after package dependency changes:
 
 ```bash
-git clone https://github.com/Miimansa/Miimansa-DQD.git
-cd Miimansa-DQD
+git clone https://github.com/OHDSI/MiimansaDQD.git
+cd MiimansaDQD
 Rscript runner/setup.R
 ```
 
@@ -220,7 +222,7 @@ To use the package directly rather than through the local runner:
 
   ```r
   install.packages("remotes")
-  remotes::install_github("Miimansa/Miimansa-DQD")
+  remotes::install_github("OHDSI/MiimansaDQD")
   ```
 
 The package name is still `DataQualityDashboard`, so it replaces the upstream OHDSI package if you have that installed.
@@ -241,7 +243,7 @@ PDF versions of the upstream documentation are also available:
 Support
 =======
 
-* Bugs and feature requests for this fork: the [GitHub issue tracker](https://github.com/Miimansa/Miimansa-DQD/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for which issues belong here and which belong upstream.
+* Bugs and feature requests for this fork: the [GitHub issue tracker](https://github.com/OHDSI/MiimansaDQD/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for which issues belong here and which belong upstream.
 * Questions about DataQualityDashboard in general: the [OHDSI Forum](http://forums.ohdsi.org/c/developers).
 * Security issues: see [SECURITY.md](SECURITY.md). Please never post real patient data in an issue.
 
