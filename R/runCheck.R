@@ -174,7 +174,7 @@
       return(Filter(Negate(is.null), results))
     }
 
-    # ── Non-verbose path (unchanged) ──────────────────────────────────────────
+    # ── Non-verbose path ────────────────────────────────────────────────────
     dfs <- apply(X = checks, MARGIN = 1, function(check) {
       columns <- lapply(names(check), function(c) {
         setNames(check[c], c)
@@ -225,6 +225,8 @@
         )
       }
     })
+
+    dfs <- do.call(rbind, dfs)
 
     if (sqlOnly && sqlOnlyIncrementalInsert) {
       sqlToUnion <- dfs$query
