@@ -3,7 +3,7 @@ library(testthat)
 test_that("Write DB results to json", {
   outputFolder <- tempfile("dqd_")
   on.exit(unlink(outputFolder, recursive = TRUE))
-  connectionDetailsEunomia <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsEunomia <- getEunomia53ConnectionDetails()
   cdmDatabaseSchemaEunomia <- "main"
   resultsDatabaseSchemaEunomia <- "main"
   writeTableName <- "dqd_db_results"
