@@ -622,10 +622,14 @@ test_that("Multiple cdm_source rows triggers warning.", {
   outputFolder <- tempfile("dqd_")
   on.exit(unlink(outputFolder, recursive = TRUE))
 
-  connectionDetailsEunomiaCS <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsEunomiaCS <- getEunomia53ConnectionDetails()
   connection <- DatabaseConnector::connect(connectionDetailsEunomiaCS)
   on.exit(DatabaseConnector::disconnect(connection), add = TRUE)
-  DatabaseConnector::renderTranslateExecuteSql(connection, "INSERT INTO @database_schema.cdm_source VALUES ('foo',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);", database_schema = cdmDatabaseSchemaEunomia)
+  DatabaseConnector::renderTranslateExecuteSql(
+    connection,
+    "INSERT INTO @database_schema.cdm_source (cdm_source_name) VALUES ('foo');",
+    database_schema = cdmDatabaseSchemaEunomia
+  )
 
   w <- capture_warnings(
     results <- executeDqChecks(
@@ -708,6 +712,7 @@ test_that("Execute a single DQ check on DuckDB", {
   # Get Eunomia database file in DuckDB format
   eunomiaDbPath <- Eunomia::getDatabaseFile(
     datasetName = "GiBleed",
+    cdmVersion = "5.3",
     dbms = "duckdb"
   )
 

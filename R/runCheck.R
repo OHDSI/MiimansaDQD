@@ -76,10 +76,8 @@
   }
 
   if (nrow(checks) > 0) {
-    # ── Verbose path ──────────────────────────────────────────────────────────
-    # Must use lapply (not apply) because apply calls simplify2array on the
-    # results, which converts a list of list(summary, violatingRows) objects
-    # into a 2×N matrix — rendering the structure completely wrong.
+    # In verbose mode, use lapply so apply's simplification cannot turn the
+    # per-check lists of summaries and violating rows into a 2-by-N matrix.
     if (verboseOutput) {
       # Convert to matrix first so each row arrives as a named character vector,
       # exactly as apply() would deliver it, preserving param-rendering behaviour.
@@ -98,7 +96,7 @@
         )
         if (verboseSqlFile == "") {
           ParallelLogger::logWarn(sprintf(
-            "No verbose SQL found for %s — skipping check instance for %s.%s",
+            "No verbose SQL found for %s - skipping check instance for %s.%s",
             checkDescription$checkName,
             check["cdmTableName"], check["cdmFieldName"]
           ))
@@ -122,7 +120,7 @@
           targetDialect = connectionDetails$dbms
         )
 
-        # ── Look up the scoped denominator SQL for this check ────────────
+        # Look up the scoped denominator SQL for this check.
         # Lives in a separate folder, one file per check, same filename as
         # the sql_server_verbose file. If it hasn't been added yet for this
         # check, denomSql stays NULL and .processCheck() will fall back to
@@ -140,7 +138,7 @@
           )
         } else {
           ParallelLogger::logWarn(sprintf(
-            "No scoped denominator SQL found for %s — %s.%s will use a naive COUNT(*) fallback.",
+            "No scoped denominator SQL found for %s - %s.%s will use a naive COUNT(*) fallback.",
             checkDescription$checkName,
             check["cdmTableName"], check["cdmFieldName"]
           ))
@@ -174,7 +172,7 @@
       return(Filter(Negate(is.null), results))
     }
 
-    # ── Non-verbose path (unchanged) ──────────────────────────────────────────
+    # Non-verbose path
     dfs <- apply(X = checks, MARGIN = 1, function(check) {
       columns <- lapply(names(check), function(c) {
         setNames(check[c], c)
@@ -225,6 +223,8 @@
         )
       }
     })
+
+    dfs <- do.call(rbind, dfs)
 
     if (sqlOnly && sqlOnlyIncrementalInsert) {
       sqlToUnion <- dfs$query

@@ -10,7 +10,10 @@
   check,
   checkDescription,
   sql,
-  outputFolder
+  outputFolder,
+  verboseOutput = FALSE,
+  maxViolatingRows = 1000L,
+  denomSql = NULL
 )
 }
 \arguments{
@@ -25,9 +28,24 @@
 \item{sql}{The fully qualified sql for the data quality check}
 
 \item{outputFolder}{The folder to output logs and SQL files to.}
+
+\item{verboseOutput}{When TRUE, the sql returns violating rows rather than aggregates.
+A COUNT denominator query is run separately and the raw rows are
+attached to the result object alongside the summary stats.}
+
+\item{maxViolatingRows}{When verboseOutput=TRUE, cap the number of violating rows stored
+per check to this limit to keep JSON sizes manageable. Default 1000.}
+
+\item{denomSql}{When verboseOutput=TRUE, the fully rendered/translated SQL that
+computes the check-specific denominator (eligible row count). If
+NULL, a naive COUNT(*) over the whole table is used instead as a
+fallback, and the result is flagged via denominatorMethod =
+"naive_fallback" so it can be distinguished from a properly scoped
+denominator ("scoped").}
 }
 \value{
-A dataframe containing the check results
+In normal mode: a one-row dataframe of check results.
+        In verbose mode: a list with $summary (one-row dataframe) and $violatingRows (dataframe).
 }
 \description{
 Internal function to send the fully qualified sql to the database and return the numerical result.
