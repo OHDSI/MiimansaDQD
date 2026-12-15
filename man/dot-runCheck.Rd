@@ -21,7 +21,8 @@
   outputFolder,
   sqlOnlyUnionCount,
   sqlOnlyIncrementalInsert,
-  sqlOnly
+  sqlOnly,
+  verboseOutput = FALSE
 )
 }
 \arguments{
@@ -58,9 +59,11 @@
 \item{sqlOnlyIncrementalInsert}{(OPTIONAL) Boolean to determine whether insert check results and associated metadata into output table.  Default is FALSE (for backwards compatability to <= v2.2.0)}
 
 \item{sqlOnly}{Should the SQLs be executed (FALSE) or just returned (TRUE)?}
+
+\item{verboseOutput}{When TRUE, load SQL from inst/sql/sql_server_verbose/ and return per-row violating records alongside summary stats.}
 }
 \value{
-A dataframe containing the check results or SQL queries (NULL if sqlOnlyIncrementalInsert is TRUE)
+A list of per-check result objects (verboseOutput=TRUE) or a dataframe (verboseOutput=FALSE), or SQL queries
 }
 \description{
 Internal function to run and process each data quality check.

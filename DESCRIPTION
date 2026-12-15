@@ -28,6 +28,7 @@ Depends:
     R (>= 3.2.2),
     DatabaseConnector (>= 2.0.2)
 Imports:
+    DBI,
     magrittr,
     ParallelLogger,
     dplyr,

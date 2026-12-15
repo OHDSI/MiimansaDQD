@@ -32,7 +32,8 @@ executeDqChecks(
   cdmVersion = "5.3",
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
-  conceptCheckThresholdLoc = "default"
+  conceptCheckThresholdLoc = "default",
+  verboseOutput = FALSE
 )
 }
 \arguments{
@@ -90,6 +91,10 @@ with the fields cohort_definition_id and subject_id.}
 \item{fieldCheckThresholdLoc}{The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.}
 
 \item{conceptCheckThresholdLoc}{The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.}
+
+\item{verboseOutput}{Boolean. When TRUE, use verbose SQL from inst/sql/sql_server_verbose/ which returns the actual violating rows
+rather than aggregate counts. Checks with no row-level representation (cdmTable, cdmField) are skipped.
+Violating rows are attached per check in the JSON output. Default is FALSE.}
 }
 \value{
 A list object of results

@@ -16,13 +16,15 @@
 
 #' Persist DQD JSON failures to custom DB tables
 #'
-#' Write failing check summaries and their violating rows into two tables:
-#' - dim_dqd_tests (one row per check)
-#' - fact_dqd_violations (one row per violating CDM row)
+#' Replace the contents of two PostgreSQL tables: \code{dim_dqd_tests} contains
+#' one row per check, and \code{fact_dqd_violations} contains captured violating
+#' rows from failed checks. Standard results JSON contains check summaries only;
+#' use the row-level companion file to persist violating rows.
 #'
-#' @param connection A DBI/DatabaseConnector connection object
-#' @param jsonFilePath Path to DQD results JSON file
-#' @param resultsDatabaseSchema Schema to write the tables into
+#' @param connection A PostgreSQL DBI or DatabaseConnector connection.
+#' @param jsonFilePath Path to the standard or row-level DQD results JSON file.
+#' @param resultsDatabaseSchema Schema in which to write the tables.
+#' @return Invisibly, a list with \code{tests} and \code{violations} data frames.
 #' @export
 writeDqdJsonToCustomTables <- function(connection, jsonFilePath, resultsDatabaseSchema) {
   if (missing(connection) || is.null(connection)) stop("connection is required")
